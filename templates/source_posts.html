@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Source Posts — Facebook Community Manager</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; background: #f7f7f5; color: #222; }
+    h1 { font-size: 1.4rem; }
+    nav a { margin-right: 1rem; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .engagement { color: #555; font-size: 0.9rem; }
+    .empty { color: #666; }
+  </style>
+</head>
+<body>
+  <nav><a href="{{ url_for('review_queue') }}">Review Queue</a><a href="{{ url_for('source_posts') }}">Source Posts</a></nav>
+  <h1>Cached Page Posts ({{ posts|length }})</h1>
+
+  {% if not posts %}
+    <p class="empty">No cached posts yet. Run <code>python generate.py</code> (with real credentials) or <code>python seed_demo_drafts.py</code>.</p>
+  {% endif %}
+
+  {% for p in posts %}
+    <div class="card">
+      <p>{{ p.message }}</p>
+      <p class="engagement">{{ p.likes }} likes · {{ p.comments }} comments · {{ p.shares }} shares — fetched {{ p.fetched_at }}</p>
+    </div>
+  {% endfor %}
+</body>
+</html>
